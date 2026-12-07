@@ -66,8 +66,13 @@ export default function LearningMaterialsList({
     <View style={styles.list}>
       {materials.map((material) => {
         const openMaterial = async () => {
+          // Getaran ringan sebagai umpan balik. Tidak di-await dan error-nya
+          // diabaikan agar materi tetap terbuka walau haptics tidak tersedia.
+          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(
+            () => {},
+          );
+
           try {
-            await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
             const url = new URL(material.url);
             if (url.protocol !== "https:") {
               throw new Error("Tautan materi harus menggunakan HTTPS.");

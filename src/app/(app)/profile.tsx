@@ -192,6 +192,34 @@ export default function ProfileScreen() {
           </View>
           <MaterialIcons name="chevron-right" size={24} color={colors.secondary} />
         </Pressable>
+
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push("/camera")}
+          style={[
+            styles.settingRow,
+            globalStyles.shadow,
+            {
+              backgroundColor: colors.cardBackground,
+              borderRadius: BORDER_RADIUS,
+              borderColor: colors.border,
+              marginTop: 12,
+            },
+          ]}
+        >
+          <View style={styles.settingIcon}>
+            <MaterialIcons name="photo-camera" size={24} color={colors.primary} />
+          </View>
+          <View style={styles.settingTextContainer}>
+            <Text style={[styles.settingTitle, { color: colors.text }]}>
+              Foto Materi
+            </Text>
+            <Text style={[styles.settingDescription, { color: colors.secondary }]}>
+              Ambil foto materi dari dosen
+            </Text>
+          </View>
+          <MaterialIcons name="chevron-right" size={24} color={colors.secondary} />
+        </Pressable>
       </ScrollView>
     </View>
   );
