@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { Platform, AppState, AppStateStatus } from 'react-native';
+import { AppState, AppStateStatus } from 'react-native';
 import { getSecureItem, setSecureItem, deleteSecureItem } from './secureStorage';
 
 // Pastikan variabel lingkungan sudah terisi
