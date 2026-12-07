@@ -1,5 +1,6 @@
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import * as Haptics from "expo-haptics";
 import { BORDER_RADIUS, useTheme } from "@/context/ThemeContext";
 import { globalStyles } from "@/styles";
 import { useLearningProgress } from "@/context/LearningProgressContext"; // Import context
@@ -15,6 +16,13 @@ export default function DailyGoal({
 }: DailyGoalProps) {
   const { colors } = useTheme();
   const { isDailyGoalActive } = useLearningProgress(); // Get isDailyGoalActive from context
+
+  // Getaran ringan saat tombol mulai belajar ditekan.
+  // Tidak di-await agar kegagalan haptics tidak mengganggu alur.
+  const handleStartLearning = () => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    onStartLearning();
+  };
 
   return (
     <View>
@@ -46,7 +54,7 @@ export default function DailyGoal({
         </Text>
         <Pressable
           accessibilityRole="button"
-          onPress={onStartLearning}
+          onPress={handleStartLearning}
           disabled={isCompleted || isDailyGoalActive}
           style={[
             styles.startButton,

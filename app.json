@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "E-LeariningMobileApp",
+    "name": "E-LearningMobileApp",
     "slug": "E-LeariningMobileApp",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,7 +8,23 @@
     "userInterfaceStyle": "automatic",
     "plugins": [
       "expo-router",
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-image",
+      "expo-splash-screen",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Algorithm memakai kamera untuk memotret materi dari dosen.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Algorithm memakai galeri untuk menyimpan foto materi.",
+          "savePhotosPermission": "Algorithm memakai galeri untuk menyimpan foto materi."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
