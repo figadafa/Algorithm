@@ -46,4 +46,3 @@ if (AppState.currentState === 'active') {
 }
 // Catatan: Jika runtime error terkait URL muncul, jalankan `npx expo install react-native-url-polyfill`
 // dan import "react-native-url-polyfill/auto"; di baris pertama file ini.
-
