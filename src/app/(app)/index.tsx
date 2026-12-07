@@ -27,12 +27,12 @@ function HomeScreenContent() {
 
   useEffect(() => {
     if (dailyGoalCompleted) {
-      console.log("Mantap! Kamu telah menyelesaikan target hari ini. 🔥");
+      // Goal completed
     }
   }, [dailyGoalCompleted]);
 
   const handleNotificationPress = () => {
-    console.log("Notification icon pressed!");
+    // Notification pressed
   };
 
   const handleCoursePress = (id: number) => {

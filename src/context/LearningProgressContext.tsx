@@ -112,7 +112,6 @@ export const LearningProgressProvider = ({ children }: { children: ReactNode }) 
   }, [dailyGoalCompleted]);
 
   const startDailyGoalSession = useCallback(() => {
-    console.log('Daily learning goal started.');
     setIsDailyGoalActive(true);
   }, []);
 
