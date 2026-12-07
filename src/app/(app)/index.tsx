@@ -1,5 +1,5 @@
 
-import React, { useEffect } from "react";
+import React from "react";
 import {
   ScrollView,
   StatusBar,
@@ -25,14 +25,8 @@ function HomeScreenContent() {
 
   const { streak, dailyGoalCompleted, progressPercentage, startDailyGoalSession } = useLearningProgress();
 
-  useEffect(() => {
-    if (dailyGoalCompleted) {
-      // Goal completed
-    }
-  }, [dailyGoalCompleted]);
-
   const handleNotificationPress = () => {
-    // Notification pressed
+    // Belum ada fitur notifikasi
   };
 
   const handleCoursePress = (id: number) => {
