@@ -1,9 +1,17 @@
 import { LearningMaterial } from "@/api/learningMaterials";
+import { useLearningProgress } from "@/context/LearningProgressContext"; // Import context
 import { BORDER_RADIUS, useTheme } from "@/context/ThemeContext";
 import { globalStyles } from "@/styles";
 import { MaterialIcons } from "@expo/vector-icons";
-import { Alert, Linking, Pressable, StyleSheet, Text, View } from "react-native";
-import { useLearningProgress } from "@/context/LearningProgressContext"; // Import context
+import * as Haptics from "expo-haptics";
+import {
+  Alert,
+  Linking,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 
 interface LearningMaterialsListProps {
   materials: LearningMaterial[];
@@ -59,12 +67,13 @@ export default function LearningMaterialsList({
       {materials.map((material) => {
         const openMaterial = async () => {
           try {
+            await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
             const url = new URL(material.url);
             if (url.protocol !== "https:") {
               throw new Error("Tautan materi harus menggunakan HTTPS.");
             }
             await Linking.openURL(url.toString());
-            
+
             // Mark session as completed when material is opened
             await completeLearningSession();
           } catch (openError) {
@@ -72,7 +81,7 @@ export default function LearningMaterialsList({
               "Gagal membuka materi",
               openError instanceof Error
                 ? openError.message
-                : "Tautan materi tidak dapat dibuka."
+                : "Tautan materi tidak dapat dibuka.",
             );
           }
         };

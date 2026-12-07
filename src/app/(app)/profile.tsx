@@ -16,11 +16,13 @@ import { useAuth } from "@/context/AuthContext";
 import { BORDER_RADIUS, useTheme } from "@/context/ThemeContext";
 import { logoutUser } from "@/lib/auth";
 import { globalStyles } from "@/styles";
+import { useRouter } from "expo-router";
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const { colors, darkMode, toggleTheme } = useTheme();
   const { user } = useAuth();
+  const router = useRouter();
   const [signingOut, setSigningOut] = useState(false);
 
   const metadata = user?.user_metadata;
@@ -162,6 +164,34 @@ export default function ProfileScreen() {
             thumbColor={colors.cardBackground}
           />
         </View>
+
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push("/document")}
+          style={[
+            styles.settingRow,
+            globalStyles.shadow,
+            {
+              backgroundColor: colors.cardBackground,
+              borderRadius: BORDER_RADIUS,
+              borderColor: colors.border,
+              marginTop: 12,
+            },
+          ]}
+        >
+          <View style={styles.settingIcon}>
+            <MaterialIcons name="attach-file" size={24} color={colors.primary} />
+          </View>
+          <View style={styles.settingTextContainer}>
+            <Text style={[styles.settingTitle, { color: colors.text }]}>
+              Materi Tambahan
+            </Text>
+            <Text style={[styles.settingDescription, { color: colors.secondary }]}>
+              Pilih file materi dari dosen
+            </Text>
+          </View>
+          <MaterialIcons name="chevron-right" size={24} color={colors.secondary} />
+        </Pressable>
       </ScrollView>
     </View>
   );

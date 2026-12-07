@@ -14,7 +14,7 @@ const routeByLabel: Record<string, Href> = {
   Learn: "/learn",
   Achievement: "/achievement",
   Profile: "/profile",
-  help: "/helpdemo",
+  Help: "/helpdemo",
 };
 
 // Menentukan item navigasi yang aktif berdasarkan pathname saat ini.
