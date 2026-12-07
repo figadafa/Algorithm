@@ -4,7 +4,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { ScrollView, StatusBar, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export default function LearnScreen() {
+export default function HelpScreen() {
   const insets = useSafeAreaInsets();
   const { colors, darkMode } = useTheme();
 
