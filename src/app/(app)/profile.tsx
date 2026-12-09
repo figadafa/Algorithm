@@ -18,6 +18,8 @@ import { logoutUser } from "@/lib/auth";
 import { globalStyles } from "@/styles";
 import { useRouter } from "expo-router";
 
+
+
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const { colors, darkMode, toggleTheme } = useTheme();
@@ -162,7 +164,7 @@ export default function ProfileScreen() {
             onValueChange={toggleTheme}
             trackColor={{ false: colors.border, true: colors.primary }}
             thumbColor={colors.cardBackground}
-          />
+          />  
         </View>
 
         <Pressable
@@ -192,7 +194,6 @@ export default function ProfileScreen() {
           </View>
           <MaterialIcons name="chevron-right" size={24} color={colors.secondary} />
         </Pressable>
-
         <Pressable
           accessibilityRole="button"
           onPress={() => router.push("/camera")}
