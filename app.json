@@ -24,8 +24,14 @@
           "photosPermission": "Algorithm memakai galeri untuk menyimpan foto materi.",
           "savePhotosPermission": "Algorithm memakai galeri untuk menyimpan foto materi."
         }
-      ]
-    ],
+      ],
+      [
+      "expo-location",
+    {
+      "locationAlwaysAndWhenInUsePermission": "Izinkan aplikasi mengakses lokasi Anda untuk fitur pembelajaran."
+    }
+  ]
+],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
