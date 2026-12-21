@@ -221,6 +221,34 @@ export default function ProfileScreen() {
           </View>
           <MaterialIcons name="chevron-right" size={24} color={colors.secondary} />
         </Pressable>
+
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push("/local")}
+          style={[
+            styles.settingRow,
+            globalStyles.shadow,
+            {
+              backgroundColor: colors.cardBackground,
+              borderRadius: BORDER_RADIUS,
+              borderColor: colors.border,
+              marginTop: 12,
+            },
+          ]}
+        >
+          <View style={styles.settingIcon}>
+            <MaterialIcons name="notifications" size={24} color={colors.primary} />
+          </View>
+          <View style={styles.settingTextContainer}>
+            <Text style={[styles.settingTitle, { color: colors.text }]}>
+              Pengingat Belajar
+            </Text>
+            <Text style={[styles.settingDescription, { color: colors.secondary }]}>
+              Notifikasi lokal dan sesi belajar
+            </Text>
+          </View>
+          <MaterialIcons name="chevron-right" size={24} color={colors.secondary} />
+        </Pressable>
       </ScrollView>
     </View>
   );

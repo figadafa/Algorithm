@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "647360577885",
+    "project_id": "algorithm-a7bda",
+    "storage_bucket": "algorithm-a7bda.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:647360577885:android:9928467a408ca69bc6a8b4",
+        "android_client_info": {
+          "package_name": "com.figadafa.algorithm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCW4yrOBf1ImctEYfh_9qDnCSPSej6QjYE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
