@@ -60,8 +60,18 @@ export function fetchLearningMaterials(): Promise<LearningMaterial[]> {
         resolve(result.data);
       })
       .catch((error) => {
-        // Menangani error jaringan atau error lainnya
-        if (error instanceof TypeError && error.message === 'Failed to fetch') {
+        // Menangani error jaringan (termasuk pesan mentah Android/WebView)
+        // atau error lainnya.
+        const message = error instanceof Error ? error.message : "";
+        const isNetworkError =
+          message === "Failed to fetch" ||
+          message.includes("Network request failed") ||
+          message.includes("UnknownHostException") ||
+          message.includes("Unable to resolve host") ||
+          message.includes("ENOTFOUND") ||
+          message.includes("ETIMEDOUT");
+
+        if (isNetworkError) {
           reject(new Error("Koneksi internet bermasalah. Periksa koneksi Anda dan coba lagi."));
         } else {
           reject(error instanceof Error ? error : new Error("Terjadi kesalahan saat memuat materi."));
