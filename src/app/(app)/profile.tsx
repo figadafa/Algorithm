@@ -1,24 +1,22 @@
-import { MaterialIcons } from "@expo/vector-icons";
-import React, { useState } from "react";
-import {
-  ActivityIndicator,
-  Alert,
-  Pressable,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Switch,
-  Text,
-  View,
-} from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAuth } from "@/context/AuthContext";
 import { BORDER_RADIUS, useTheme } from "@/context/ThemeContext";
 import { logoutUser } from "@/lib/auth";
 import { globalStyles } from "@/styles";
+import { MaterialIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-
-
+import { useState } from "react";
+import {
+    ActivityIndicator,
+    Alert,
+    Pressable,
+    ScrollView,
+    StatusBar,
+    StyleSheet,
+    Switch,
+    Text,
+    View,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
@@ -28,7 +26,8 @@ export default function ProfileScreen() {
   const [signingOut, setSigningOut] = useState(false);
 
   const metadata = user?.user_metadata;
-  const callsign = typeof metadata?.callsign === "string" ? metadata.callsign : "-";
+  const callsign =
+    typeof metadata?.callsign === "string" ? metadata.callsign : "-";
   const email = user?.email ?? "-";
   const role = typeof metadata?.role === "string" ? metadata.role : "-";
 
@@ -63,9 +62,7 @@ export default function ProfileScreen() {
         { paddingTop: insets.top, backgroundColor: colors.background },
       ]}
     >
-      <StatusBar
-        barStyle={darkMode ? "light-content" : "dark-content"}
-      />
+      <StatusBar barStyle={darkMode ? "light-content" : "dark-content"} />
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         <Text style={[globalStyles.sectionTitle, { color: colors.primary }]}>
           Profile
@@ -127,7 +124,12 @@ export default function ProfileScreen() {
         <Text
           style={[
             globalStyles.sectionTitle,
-            { color: colors.primary, marginTop: 24, marginBottom: 12, fontSize: 18 },
+            {
+              color: colors.primary,
+              marginTop: 24,
+              marginBottom: 12,
+              fontSize: 18,
+            },
           ]}
         >
           Pengaturan
@@ -155,7 +157,9 @@ export default function ProfileScreen() {
             <Text style={[styles.settingTitle, { color: colors.text }]}>
               Dark Mode
             </Text>
-            <Text style={[styles.settingDescription, { color: colors.secondary }]}>
+            <Text
+              style={[styles.settingDescription, { color: colors.secondary }]}
+            >
               {darkMode ? "Tema gelap aktif" : "Tema terang aktif"}
             </Text>
           </View>
@@ -164,7 +168,7 @@ export default function ProfileScreen() {
             onValueChange={toggleTheme}
             trackColor={{ false: colors.border, true: colors.primary }}
             thumbColor={colors.cardBackground}
-          />  
+          />
         </View>
 
         <Pressable
@@ -182,18 +186,29 @@ export default function ProfileScreen() {
           ]}
         >
           <View style={styles.settingIcon}>
-            <MaterialIcons name="attach-file" size={24} color={colors.primary} />
+            <MaterialIcons
+              name="attach-file"
+              size={24}
+              color={colors.primary}
+            />
           </View>
           <View style={styles.settingTextContainer}>
             <Text style={[styles.settingTitle, { color: colors.text }]}>
               Materi Tambahan
             </Text>
-            <Text style={[styles.settingDescription, { color: colors.secondary }]}>
+            <Text
+              style={[styles.settingDescription, { color: colors.secondary }]}
+            >
               Pilih file materi dari dosen
             </Text>
           </View>
-          <MaterialIcons name="chevron-right" size={24} color={colors.secondary} />
+          <MaterialIcons
+            name="chevron-right"
+            size={24}
+            color={colors.secondary}
+          />
         </Pressable>
+
         <Pressable
           accessibilityRole="button"
           onPress={() => router.push("/camera")}
@@ -209,22 +224,31 @@ export default function ProfileScreen() {
           ]}
         >
           <View style={styles.settingIcon}>
-            <MaterialIcons name="photo-camera" size={24} color={colors.primary} />
+            <MaterialIcons
+              name="photo-camera"
+              size={24}
+              color={colors.primary}
+            />
           </View>
           <View style={styles.settingTextContainer}>
             <Text style={[styles.settingTitle, { color: colors.text }]}>
               Foto Materi
             </Text>
-            <Text style={[styles.settingDescription, { color: colors.secondary }]}>
+            <Text
+              style={[styles.settingDescription, { color: colors.secondary }]}
+            >
               Ambil foto materi dari dosen
             </Text>
           </View>
-          <MaterialIcons name="chevron-right" size={24} color={colors.secondary} />
+          <MaterialIcons
+            name="chevron-  right"
+            size={24}
+            color={colors.secondary}
+          />
         </Pressable>
-
         <Pressable
           accessibilityRole="button"
-          onPress={() => router.push("/local")}
+          onPress={() => router.push("/location")}
           style={[
             styles.settingRow,
             globalStyles.shadow,
@@ -237,17 +261,18 @@ export default function ProfileScreen() {
           ]}
         >
           <View style={styles.settingIcon}>
-            <MaterialIcons name="notifications" size={24} color={colors.primary} />
+            <MaterialIcons name="location" size={24} color={colors.primary} />
           </View>
           <View style={styles.settingTextContainer}>
             <Text style={[styles.settingTitle, { color: colors.text }]}>
-              Pengingat Belajar
+              location
             </Text>
-            <Text style={[styles.settingDescription, { color: colors.secondary }]}>
-              Notifikasi lokal dan sesi belajar
+            <Text
+              style={[styles.settingDescription, { color: colors.secondary }]}
+            >
+              Ambil Lokasi
             </Text>
           </View>
-          <MaterialIcons name="chevron-right" size={24} color={colors.secondary} />
         </Pressable>
       </ScrollView>
     </View>

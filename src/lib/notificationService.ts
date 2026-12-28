@@ -15,8 +15,6 @@ export type PushRegistrationResult =
       message: string;
     };
 
-// Dipanggil di level modul (di luar komponen): tanpa ini, iOS/Android
-// membisukan banner saat aplikasi sedang di foreground.
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowBanner: true,
@@ -34,7 +32,6 @@ export async function setupAndroidChannel(): Promise<void> {
     importance: AndroidImportance.MAX,
     vibrationPattern: [0, 250, 250, 250],
     lightColor: "#162A47",
-    sound: "default",
   });
 }
 
@@ -52,7 +49,8 @@ export async function registerForPushNotificationsAsync(): Promise<PushRegistrat
     return {
       ok: false,
       reason: "not-device",
-      message: "Gunakan perangkat fisik. Emulator tidak bisa menghasilkan token push.",
+      message:
+        "Gunakan perangkat fisik. Emulator tidak bisa menghasilkan token push.",
     };
   }
 
@@ -66,18 +64,21 @@ export async function registerForPushNotificationsAsync(): Promise<PushRegistrat
       return {
         ok: false,
         reason: "permission-denied",
-        message: "Izin notifikasi ditolak. Aktifkan lewat pengaturan perangkat.",
+        message:
+          "Izin notifikasi ditolak. Aktifkan lewat pengaturan perangkat.",
       };
     }
 
     // 4. projectId dibutuhkan Expo Push Service untuk membuat token.
     const projectId: string | undefined =
-      Constants.expoConfig?.extra?.eas?.projectId ?? Constants.easConfig?.projectId;
+      Constants.expoConfig?.extra?.eas?.projectId ??
+      Constants.easConfig?.projectId;
     if (!projectId) {
       return {
         ok: false,
         reason: "no-project-id",
-        message: "projectId tidak ditemukan. Isi extra.eas.projectId di app.json (jalankan `eas init`).",
+        message:
+          "projectId tidak ditemukan. Isi extra.eas.projectId di app.json (jalankan `eas init`).",
       };
     }
 
@@ -88,7 +89,8 @@ export async function registerForPushNotificationsAsync(): Promise<PushRegistrat
     return {
       ok: false,
       reason: "error",
-      message: error instanceof Error ? error.message : "Gagal mengambil token push.",
+      message:
+        error instanceof Error ? error.message : "Gagal mengambil token push.",
     };
   }
 }

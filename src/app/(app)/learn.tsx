@@ -21,7 +21,7 @@ export default function LearnScreen() {
   const [selectedCategory, setSelectedCategory] = useState(
     learningPaths[0].title
   );
-  const { materials, loading, error, retry } = useLearningMaterials();
+  const { materials, loading, error, notice, retry } = useLearningMaterials();
   const categoryMaterials = materials.filter(
     (material) => material.kategori === selectedCategory
   );
@@ -89,6 +89,7 @@ export default function LearnScreen() {
           materials={categoryMaterials}
           loading={loading}
           error={error}
+          notice={notice}
           onRetry={retry}
         />
       </ScrollView>

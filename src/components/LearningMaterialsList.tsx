@@ -17,6 +17,7 @@ interface LearningMaterialsListProps {
   materials: LearningMaterial[];
   loading: boolean;
   error: string | null;
+  notice?: string | null;
   onRetry: () => void;
 }
 
@@ -24,12 +25,13 @@ export default function LearningMaterialsList({
   materials,
   loading,
   error,
+  notice,
   onRetry,
 }: LearningMaterialsListProps) {
   const { colors } = useTheme();
   const { completeLearningSession } = useLearningProgress(); // Get completion function
 
-  if (loading) {
+  if (loading && materials.length === 0) {
     return (
       <View style={styles.messageContainer}>
         <Text style={{ color: colors.text }}>Memuat materi...</Text>
@@ -37,7 +39,7 @@ export default function LearningMaterialsList({
     );
   }
 
-  if (error) {
+  if (error && materials.length === 0) {
     return (
       <View style={styles.messageContainer}>
         <Text style={[styles.message, { color: colors.text }]}>{error}</Text>
@@ -64,6 +66,25 @@ export default function LearningMaterialsList({
 
   return (
     <View style={styles.list}>
+      {notice ? (
+        <View
+          style={[
+            styles.noticeBox,
+            { backgroundColor: colors.cardBackground, borderColor: colors.border },
+          ]}
+        >
+          <Text style={[styles.noticeText, { color: colors.secondary }]}>
+            {notice}
+          </Text>
+          {!loading ? (
+            <Pressable accessibilityRole="button" onPress={onRetry}>
+              <Text style={[styles.noticeAction, { color: colors.primary }]}>
+                Coba muat ulang
+              </Text>
+            </Pressable>
+          ) : null}
+        </View>
+      ) : null}
       {materials.map((material) => {
         const openMaterial = async () => {
           // Getaran ringan sebagai umpan balik. Tidak di-await dan error-nya
@@ -154,6 +175,20 @@ const styles = StyleSheet.create({
   },
   message: {
     textAlign: "center",
+  },
+  noticeBox: {
+    borderWidth: 1,
+    borderRadius: BORDER_RADIUS / 2,
+    padding: 10,
+    gap: 6,
+  },
+  noticeText: {
+    fontSize: 12,
+    lineHeight: 17,
+  },
+  noticeAction: {
+    fontSize: 12,
+    fontWeight: "600",
   },
   retryButton: {
     borderRadius: BORDER_RADIUS / 2,

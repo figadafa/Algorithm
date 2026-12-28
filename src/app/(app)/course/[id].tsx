@@ -20,7 +20,7 @@ export default function CourseDetailScreen() {
   const insets = useSafeAreaInsets();
   const { colors, darkMode } = useTheme();
   const router = useRouter();
-  const { materials, loading, error, retry } = useLearningMaterials();
+  const { materials, loading, error, notice, retry } = useLearningMaterials();
 
   // Ambil parameter dinamis dari route /course/[id]
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -71,6 +71,7 @@ export default function CourseDetailScreen() {
               )}
               loading={loading}
               error={error}
+              notice={notice}
               onRetry={retry}
             />
           </>
