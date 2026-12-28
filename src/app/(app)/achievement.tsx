@@ -21,10 +21,10 @@ export default function AchievementScreen() {
       />
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         <Text style={[globalStyles.sectionTitle, { color: colors.primary }]}>
-          Achievement
+          Pencapaian
         </Text>
         <Text style={[globalStyles.subtitleText, { color: colors.text }]}>
-          Welcome to the Achievement page
+          Perjalanan belajarmu, satu langkah demi satu langkah
         </Text>
 
         <View
@@ -40,10 +40,10 @@ export default function AchievementScreen() {
         >
           <MaterialIcons name="emoji-events" size={32} color={colors.primary} />
           <Text style={[styles.cardTitle, { color: colors.primary }]}>
-            Collect badges & trophies
+            Lencana belajar
           </Text>
           <Text style={[styles.cardDescription, { color: colors.text }]}>
-            Daftar pencapaianmu akan muncul di sini. Keep learning!
+            Pencapaianmu akan muncul di sini. Terus belajar dan raih target berikutnya.
           </Text>
         </View>
       </ScrollView>

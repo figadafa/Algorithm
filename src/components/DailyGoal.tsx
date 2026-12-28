@@ -20,7 +20,9 @@ export default function DailyGoal({
   // Getaran ringan saat tombol mulai belajar ditekan.
   // Tidak di-await agar kegagalan haptics tidak mengganggu alur.
   const handleStartLearning = () => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch((error) => {
+      console.warn("[haptics] feedback unavailable", error);
+    });
     onStartLearning();
   };
 
@@ -28,7 +30,7 @@ export default function DailyGoal({
     <View>
       <View style={styles.sectionTitleContainer}>
         <Text style={[globalStyles.sectionTitle, { color: colors.primary }]}>
-          Daily Goal
+          Target Harian
         </Text>
       </View>
       <View
@@ -44,13 +46,13 @@ export default function DailyGoal({
       >
         <Text style={[styles.dailyGoalTitle, { color: colors.primary }]}>
           {isCompleted
-            ? "Daily Goal Reached!"
-            : "Start your first learning session"}
+            ? "Target harian tercapai!"
+            : "Mulai sesi belajar pertamamu"}
         </Text>
         <Text style={[styles.dailyGoalSubtitle, { color: colors.text }]}>
           {isCompleted
-            ? "Great job! Come back tomorrow for more."
-            : "A little learning today goes a long way."}
+            ? "Bagus! Kembali lagi besok untuk belajar."
+            : "Belajar sedikit hari ini membawa dampak besar."}
         </Text>
         <Pressable
           accessibilityRole="button"
@@ -59,16 +61,31 @@ export default function DailyGoal({
           style={[
             styles.startButton,
             {
-              backgroundColor: (isCompleted || isDailyGoalActive) ? colors.secondary : colors.primary,
-              borderRadius: BORDER_RADIUS / 2,
+              backgroundColor:
+                isCompleted || isDailyGoalActive
+                  ? colors.surfaceMuted
+                  : colors.primaryAction,
+              borderRadius: BORDER_RADIUS,
               opacity: (isCompleted || isDailyGoalActive) ? 0.7 : 1,
             },
           ]}
         >
           <Text
-            style={[styles.startButtonText, { color: colors.cardBackground }]}
+            style={[
+              styles.startButtonText,
+              {
+                color:
+                  isCompleted || isDailyGoalActive
+                    ? colors.secondary
+                    : colors.tint,
+              },
+            ]}
           >
-            {isCompleted ? "COMPLETED" : (isDailyGoalActive ? "IN PROGRESS" : "START →")}
+            {isCompleted
+              ? "Target tercapai"
+              : isDailyGoalActive
+                ? "Sesi berjalan"
+                : "Mulai belajar"}
           </Text>
         </Pressable>
       </View>
@@ -81,26 +98,27 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   dailyGoalCard: {
-    padding: 16,
+    padding: 20,
     marginBottom: 20,
     borderWidth: 1,
   },
   dailyGoalTitle: {
-    fontSize: 16,
-    fontWeight: "bold",
+    fontSize: 18,
+    fontWeight: "700",
     marginBottom: 4,
   },
   dailyGoalSubtitle: {
     fontSize: 13,
+    lineHeight: 19,
     marginBottom: 12,
   },
   startButton: {
-    paddingVertical: 10,
+    paddingVertical: 13,
     alignItems: "center",
     justifyContent: "center",
   },
   startButtonText: {
     fontSize: 14,
-    fontWeight: "bold",
+    fontWeight: "700",
   },
 });

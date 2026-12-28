@@ -97,7 +97,7 @@ const SupabaseHealthScreen: React.FC = () => {
     },
     button: {
       marginTop: 20,
-      backgroundColor: colors.primary,
+      backgroundColor: colors.primaryAction,
       padding: 10,
       borderRadius: 5,
     },
@@ -123,7 +123,7 @@ const SupabaseHealthScreen: React.FC = () => {
             title="Cek Sesi"
             onPress={checkSession}
             disabled={checkingSession}
-            color={colors.primary}
+            color={colors.primaryAction}
           />
         </View>
 
@@ -131,7 +131,7 @@ const SupabaseHealthScreen: React.FC = () => {
           title={loading ? "Testing..." : "Test Cloud Bridge"}
           onPress={testCloudBridge}
           disabled={loading}
-          color={colors.primary} // Atur warna tombol agar sesuai tema
+          color={colors.primaryAction}
         />
 
         {loading && <ActivityIndicator size="large" color={colors.primary} style={{ marginTop: 20 }} />}

@@ -18,7 +18,7 @@ import {
 // useAuth(), useSafeAreaInsets(), useSegments(), dan useRouter().
 function RootLayoutContent() {
   const insets = useSafeAreaInsets();
-  const { colors } = useTheme();
+  const { colors, themeLoaded } = useTheme();
   const { user, loading } = useAuth();
   const segments = useSegments();
   const router = useRouter();
@@ -36,7 +36,7 @@ function RootLayoutContent() {
   // Nilainya diturunkan langsung dari kondisi guard, tanpa setState di effect.
   const needsRedirect =
     !loading && ((!user && !inAuthGroup) || (user && inAuthGroup));
-  const showOverlay = loading || needsRedirect;
+  const showOverlay = !themeLoaded || loading || needsRedirect;
 
   useEffect(() => {
     // RULE 1: sesi masih dipulihkan — jangan redirect dulu.
@@ -87,13 +87,13 @@ function RootLayoutContent() {
         // Bersihkan agar response lama tidak diproses ulang saat app dibuka lagi.
         Notifications.clearLastNotificationResponse();
       })
-      .catch(() => {
-        // Gagal membaca response terakhir tidak boleh mengganggu aplikasi.
+      .catch((error) => {
+        console.error("[notifications] failed to read the last response", error);
       });
 
     // Foreground: notifikasi hanya dicatat, tidak memicu navigasi.
     const received = Notifications.addNotificationReceivedListener((notification) => {
-      console.log("[push] diterima di foreground", {
+      console.log("[notifications] diterima di foreground", {
         identifier: notification.request.identifier,
         data: notification.request.content.data,
       });
@@ -126,7 +126,25 @@ function RootLayoutContent() {
           headerShown: false,
           contentStyle: { backgroundColor: colors.background },
         }}
-      />
+      >
+        <Stack.Screen name="(auth)/login" options={{ title: "Masuk" }} />
+        <Stack.Screen
+          name="(auth)/supabase-health"
+          options={{ title: "Status layanan" }}
+        />
+        <Stack.Screen name="(app)/index" options={{ title: "Beranda" }} />
+        <Stack.Screen name="(app)/learn" options={{ title: "Belajar" }} />
+        <Stack.Screen
+          name="(app)/achievement"
+          options={{ title: "Pencapaian" }}
+        />
+        <Stack.Screen name="(app)/profile" options={{ title: "Profil" }} />
+        <Stack.Screen name="(app)/helpdemo" options={{ title: "Bantuan" }} />
+        <Stack.Screen name="(app)/document" options={{ title: "Dokumen" }} />
+        <Stack.Screen name="(app)/camera" options={{ title: "Kamera" }} />
+        <Stack.Screen name="(app)/local" options={{ title: "Pengingat" }} />
+        <Stack.Screen name="(app)/course/[id]" options={{ title: "Materi" }} />
+      </Stack>
 
       {user && !loading && !inAuthGroup ? (
         <BottomNav bottomInset={insets.bottom} />

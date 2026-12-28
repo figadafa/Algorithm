@@ -13,7 +13,6 @@ const STATIC_ROUTES = [
   "/achievement",
   "/profile",
   "/helpdemo",
-  "/push",
   "/local",
 ] as const;
 

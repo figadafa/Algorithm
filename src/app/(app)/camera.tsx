@@ -179,7 +179,7 @@ export default function CameraScreen() {
           <Pressable
             accessibilityRole="button"
             onPress={handleRequestPermission}
-            style={[styles.permissionButton, { backgroundColor: colors.primary }]}
+            style={[styles.permissionButton, { backgroundColor: colors.primaryAction }]}
           >
             <Text style={[styles.permissionButtonText, { color: colors.tint }]}>
               Izinkan Kamera
@@ -234,10 +234,10 @@ export default function CameraScreen() {
               onPress={() => setPhotoUri(null)}
               style={[
                 styles.actionButton,
-                { backgroundColor: colors.secondary },
+                { backgroundColor: colors.surfaceMuted },
               ]}
             >
-              <Text style={[styles.actionButtonText, { color: colors.tint }]}>
+              <Text style={[styles.actionButtonText, { color: colors.text }]}>
                 Ambil Ulang
               </Text>
             </Pressable>
@@ -249,7 +249,7 @@ export default function CameraScreen() {
               style={[
                 styles.actionButton,
                 {
-                  backgroundColor: colors.primary,
+                  backgroundColor: colors.primaryAction,
                   opacity: saving ? 0.7 : 1,
                 },
               ]}
@@ -279,7 +279,7 @@ export default function CameraScreen() {
             <Pressable
               accessibilityRole="button"
               onPress={takePhoto}
-              style={[styles.shutterButton, { backgroundColor: colors.primary }]}
+              style={[styles.shutterButton, { backgroundColor: colors.primaryAction }]}
             >
               <MaterialIcons name="photo-camera" size={32} color={colors.tint} />
             </Pressable>
@@ -297,7 +297,7 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    paddingVertical: 12,
+    paddingTop: 18,
     paddingHorizontal: 16,
     paddingBottom: 90, // ruang untuk BottomNav
   },
@@ -310,8 +310,8 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   centerTitle: {
-    fontSize: 18,
-    fontWeight: "bold",
+    fontSize: 20,
+    fontWeight: "700",
     textAlign: "center",
   },
   centerText: {
@@ -319,8 +319,8 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   permissionButton: {
-    borderRadius: BORDER_RADIUS,
-    paddingVertical: 12,
+    borderRadius: BORDER_RADIUS + 2,
+    paddingVertical: 14,
     paddingHorizontal: 24,
     marginTop: 8,
   },

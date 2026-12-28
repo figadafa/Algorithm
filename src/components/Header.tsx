@@ -17,11 +17,11 @@ export default function Header({ onNotificationPress }: HeaderProps) {
     const updateGreeting = () => {
       const hours = new Date().getHours();
       if (hours < 12) {
-        setGreeting("Good Morning");
+        setGreeting("Selamat pagi");
       } else if (hours < 17) {
-        setGreeting("Good Afternoon");
+        setGreeting("Selamat siang");
       } else {
-        setGreeting("Good Evening");
+        setGreeting("Selamat malam");
       }
     };
 
@@ -38,11 +38,14 @@ export default function Header({ onNotificationPress }: HeaderProps) {
   return (
     <View style={styles.headerContainer}>
       <View>
-        <Text style={[styles.greetingText, { color: colors.primary }]}>
+        <Text style={[styles.brandText, { color: colors.accent }]}>
+          ALGORITHM
+        </Text>
+        <Text style={[styles.greetingText, { color: colors.text }]}>
           {greeting}
         </Text>
         <Text style={[globalStyles.subtitleText, { color: colors.text }]}>
-          Ready to start learning?
+          Siap melanjutkan belajar?
         </Text>
       </View>
       <View style={styles.headerActions}>
@@ -55,7 +58,10 @@ export default function Header({ onNotificationPress }: HeaderProps) {
           style={[
             styles.iconButton,
             globalStyles.shadow,
-            { backgroundColor: colors.cardBackground },
+            {
+              backgroundColor: colors.cardBackground,
+              borderColor: colors.border,
+            },
           ]}
         >
           <MaterialIcons
@@ -71,10 +77,13 @@ export default function Header({ onNotificationPress }: HeaderProps) {
           style={[
             styles.iconButton,
             globalStyles.shadow,
-            { backgroundColor: colors.cardBackground },
+            {
+              backgroundColor: colors.cardBackground,
+              borderColor: colors.border,
+            },
           ]}
         >
-          <MaterialIcons name="notifications" size={20} color={colors.primary} />
+          <MaterialIcons name="notifications-none" size={22} color={colors.primary} />
         </Pressable>
       </View>
     </View>
@@ -90,8 +99,15 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   greetingText: {
-    fontSize: 24,
-    fontWeight: "bold",
+    fontSize: 25,
+    fontWeight: "700",
+    letterSpacing: -0.4,
+    marginTop: 4,
+  },
+  brandText: {
+    fontSize: 10,
+    fontWeight: "700",
+    letterSpacing: 1.6,
   },
   headerActions: {
     flexDirection: "row",
@@ -99,7 +115,11 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   iconButton: {
-    padding: 6,
-    borderRadius: 20,
+    width: 42,
+    height: 42,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 14,
+    borderWidth: 1,
   },
 });

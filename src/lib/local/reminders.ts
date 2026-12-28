@@ -1,6 +1,6 @@
 // src/lib/local/reminders.ts
 import * as Notifications from "expo-notifications";
-import { ANDROID_CHANNEL_ID, ensureNotificationPermission, setupAndroidChannel } from "../notificationService";
+import { ensureNotificationPermission, setupAndroidChannel } from "../notificationService";
 import {
   type DailyTime,
   type ReminderKind,
@@ -47,7 +47,6 @@ export async function scheduleAfterSeconds(seconds: number): Promise<boolean> {
       type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
       seconds,
       repeats: false,
-      channelId: ANDROID_CHANNEL_ID,
     },
   });
   return true;
@@ -67,7 +66,6 @@ export async function scheduleDailyReminder(userId: string, time: DailyTime): Pr
       type: Notifications.SchedulableTriggerInputTypes.DAILY,
       hour: time.hour,
       minute: time.minute,
-      channelId: ANDROID_CHANNEL_ID,
     },
   });
   await saveNotificationId(userId, "dailyReminder", id);
@@ -96,7 +94,6 @@ export async function startStudySession(userId: string, seconds: number): Promis
       type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
       seconds,
       repeats: false,
-      channelId: ANDROID_CHANNEL_ID,
     },
   });
   await saveNotificationId(userId, "studySession", id);

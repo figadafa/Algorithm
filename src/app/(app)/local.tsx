@@ -26,7 +26,15 @@ function AppButton({ label, onPress, danger, disabled }: { label: string; onPres
       accessibilityRole="button"
       disabled={disabled}
       onPress={onPress}
-      style={[styles.button, { backgroundColor: danger ? colors.notification : colors.primary, opacity: disabled ? 0.6 : 1 }]}
+      style={[
+        styles.button,
+        {
+          backgroundColor: danger
+            ? colors.notificationAction
+            : colors.primaryAction,
+          opacity: disabled ? 0.6 : 1,
+        },
+      ]}
     >
       <Text style={styles.buttonText}>{label}</Text>
     </Pressable>
@@ -87,7 +95,8 @@ export default function LocalNotificationScreen() {
       .then((state) => {
         if (active) applyState(state);
       })
-      .catch(() => {
+      .catch((error) => {
+        console.error("[reminders] failed to load reminder state", error);
         if (active) setMessage("Gagal memuat status pengingat.");
       });
     return () => {
@@ -116,24 +125,49 @@ export default function LocalNotificationScreen() {
 
   const sessionSeconds = testMode ? TEST_SESSION_SECONDS : STUDY_SESSION_SECONDS;
 
-  const card = [styles.card, globalStyles.shadow, { backgroundColor: colors.cardBackground }];
+  const card = [
+    styles.card,
+    globalStyles.shadow,
+    {
+      backgroundColor: colors.cardBackground,
+      borderColor: colors.border,
+    },
+  ];
 
   return (
-    <View style={{ flex: 1, paddingTop: insets.top, backgroundColor: colors.background }}>
+    <View
+      style={{
+        flex: 1,
+        paddingTop: insets.top,
+        backgroundColor: colors.background,
+      }}
+    >
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={[globalStyles.sectionTitle, { color: colors.primary }]}>Notifikasi Lokal</Text>
+        <Text style={[styles.eyebrow, { color: colors.accent }]}>
+          PREFERENSI BELAJAR
+        </Text>
+        <Text style={[globalStyles.sectionTitle, { color: colors.text }]}>
+          Pengingat belajar
+        </Text>
         <Text style={[globalStyles.subtitleText, { color: colors.text }]}>
-          Dipicu dari perangkat, tanpa server.
+          Notifikasi dibuat langsung di perangkat dan tetap berjalan tanpa server.
         </Text>
 
         <View style={card}>
-          <Text style={[styles.cardTitle, { color: colors.text }]}>Instan & tertunda</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>
+            Uji notifikasi
+          </Text>
+          <Text style={[styles.cardDescription, { color: colors.secondary }]}>
+            Coba notifikasi sekarang atau jadwalkan dalam beberapa detik.
+          </Text>
           <AppButton disabled={busy} label="Notifikasi instan" onPress={() => run(scheduleInstant, "Notifikasi instan dikirim.")} />
           <AppButton disabled={busy} label="Ingatkan 5 detik lagi" onPress={() => run(() => scheduleAfterSeconds(5), "Dijadwalkan 5 detik lagi. Boleh tutup aplikasi.")} />
         </View>
 
         <View style={card}>
-          <Text style={[styles.cardTitle, { color: colors.text }]}>Pengingat belajar harian</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>
+            Pengingat harian
+          </Text>
           <View style={styles.timeRow}>
             <Stepper label="Jam" value={hour} onChange={setHour} max={23} />
             <Text style={[styles.colon, { color: colors.text }]}>:</Text>
@@ -149,7 +183,9 @@ export default function LocalNotificationScreen() {
         </View>
 
         <View style={card}>
-          <Text style={[styles.cardTitle, { color: colors.text }]}>Sesi belajar</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>
+            Sesi belajar
+          </Text>
           <View style={styles.switchRow}>
             <Text style={{ color: colors.text, flex: 1 }}>Mode uji ({TEST_SESSION_SECONDS} detik, bukan 30 menit)</Text>
             <Switch value={testMode} onValueChange={setTestMode} />
@@ -163,7 +199,9 @@ export default function LocalNotificationScreen() {
           ) : null}
         </View>
 
-        {message ? <Text style={[styles.message, { color: colors.primary }]}>{message}</Text> : null}
+        {message ? (
+          <Text style={[styles.message, { color: colors.accent }]}>{message}</Text>
+        ) : null}
         <View style={{ height: 90 }} />
       </ScrollView>
     </View>
@@ -171,10 +209,26 @@ export default function LocalNotificationScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16, gap: 12 },
-  card: { borderRadius: BORDER_RADIUS, padding: 16, gap: 10 },
-  cardTitle: { fontSize: 16, fontWeight: "600" },
-  button: { paddingVertical: 12, borderRadius: BORDER_RADIUS, alignItems: "center" },
+  content: { padding: 18, paddingTop: 22, paddingBottom: 110, gap: 14 },
+  eyebrow: {
+    fontSize: 10,
+    fontWeight: "700",
+    letterSpacing: 1.4,
+    marginBottom: -8,
+  },
+  card: {
+    borderRadius: BORDER_RADIUS * 1.25,
+    borderWidth: 1,
+    padding: 18,
+    gap: 11,
+  },
+  cardTitle: { fontSize: 16, fontWeight: "700" },
+  cardDescription: { fontSize: 13, lineHeight: 19 },
+  button: {
+    paddingVertical: 13,
+    borderRadius: BORDER_RADIUS,
+    alignItems: "center",
+  },
   buttonText: { color: "#fff", fontWeight: "600" },
   timeRow: { flexDirection: "row", alignItems: "flex-end", justifyContent: "center", gap: 12 },
   colon: { fontSize: 24, fontWeight: "700", paddingBottom: 6 },
@@ -182,7 +236,7 @@ const styles = StyleSheet.create({
   stepperLabel: { fontSize: 12, marginBottom: 4 },
   stepperRow: { flexDirection: "row", alignItems: "center", gap: 12 },
   stepperValue: { fontSize: 24, fontWeight: "700", minWidth: 36, textAlign: "center" },
-  stepBtn: { width: 36, height: 36, borderWidth: 1, borderRadius: 8, alignItems: "center", justifyContent: "center" },
+  stepBtn: { width: 40, height: 40, borderWidth: 1, borderRadius: 12, alignItems: "center", justifyContent: "center" },
   switchRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   message: { textAlign: "center", marginTop: 4 },
 });

@@ -34,7 +34,9 @@ export default function LearningMaterialsList({
   if (loading && materials.length === 0) {
     return (
       <View style={styles.messageContainer}>
-        <Text style={{ color: colors.text }}>Memuat materi...</Text>
+        <Text style={[styles.message, { color: colors.secondary }]}>
+          Memuat materi...
+        </Text>
       </View>
     );
   }
@@ -46,7 +48,7 @@ export default function LearningMaterialsList({
         <Pressable
           accessibilityRole="button"
           onPress={onRetry}
-          style={[styles.retryButton, { backgroundColor: colors.primary }]}
+          style={[styles.retryButton, { backgroundColor: colors.primaryAction }]}
         >
           <Text style={styles.retryText}>Coba lagi</Text>
         </Pressable>
@@ -57,7 +59,7 @@ export default function LearningMaterialsList({
   if (materials.length === 0) {
     return (
       <View style={styles.messageContainer}>
-        <Text style={{ color: colors.text }}>
+        <Text style={[styles.message, { color: colors.secondary }]}>
           Belum ada materi untuk kategori ini.
         </Text>
       </View>
@@ -90,7 +92,7 @@ export default function LearningMaterialsList({
           // Getaran ringan sebagai umpan balik. Tidak di-await dan error-nya
           // diabaikan agar materi tetap terbuka walau haptics tidak tersedia.
           Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(
-            () => {},
+            (error) => console.warn("[haptics] feedback unavailable", error),
           );
 
           try {
@@ -163,10 +165,12 @@ const styles = StyleSheet.create({
   materialTitle: {
     fontSize: 15,
     fontWeight: "600",
+    lineHeight: 21,
   },
   materialUrl: {
-    fontSize: 11,
+    fontSize: 12,
     marginTop: 4,
+    lineHeight: 17,
   },
   messageContainer: {
     alignItems: "center",
@@ -174,7 +178,9 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   message: {
+    fontSize: 14,
     textAlign: "center",
+    lineHeight: 20,
   },
   noticeBox: {
     borderWidth: 1,
