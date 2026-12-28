@@ -56,6 +56,9 @@ export default function DocumentScreen() {
     >
       <StatusBar barStyle={darkMode ? "light-content" : "dark-content"} />
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
+        <Text style={[styles.eyebrow, { color: colors.accent }]}>
+          SUMBER BELAJAR
+        </Text>
         <Text style={[globalStyles.sectionTitle, { color: colors.primary }]}>
           Materi Tambahan
         </Text>
@@ -66,7 +69,7 @@ export default function DocumentScreen() {
         <Pressable
           accessibilityRole="button"
           onPress={pickDocument}
-          style={[styles.pickButton, { backgroundColor: colors.primary }]}
+          style={[styles.pickButton, { backgroundColor: colors.primaryAction }]}
         >
           <MaterialIcons name="attach-file" size={20} color={colors.tint} />
           <Text style={[styles.pickButtonText, { color: colors.tint }]}>
@@ -87,6 +90,12 @@ export default function DocumentScreen() {
               },
             ]}
           >
+            <MaterialIcons
+              name="description"
+              size={24}
+              color={colors.accent}
+              style={styles.fileIcon}
+            />
             <Text style={[styles.infoRow, { color: colors.text }]}>
               Nama: {document.name}
             </Text>
@@ -96,7 +105,11 @@ export default function DocumentScreen() {
             <Text style={[styles.infoRow, { color: colors.text }]}>
               Tipe: {document.mimeType ?? "-"}
             </Text>
-            <Text style={[styles.infoRow, { color: colors.text }]}>
+            <Text
+              numberOfLines={2}
+              ellipsizeMode="middle"
+              style={[styles.infoRow, { color: colors.text }]}
+            >
               URI: {document.uri}
             </Text>
           </View>
@@ -112,16 +125,23 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollViewContent: {
-    paddingVertical: 12,
-    paddingHorizontal: 16,
+    paddingTop: 22,
+    paddingHorizontal: 18,
     paddingBottom: 90, // ruang untuk BottomNav
+  },
+  eyebrow: {
+    fontSize: 10,
+    fontWeight: "700",
+    letterSpacing: 1.3,
+    marginBottom: 5,
   },
   pickButton: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     borderRadius: BORDER_RADIUS,
-    paddingVertical: 12,
+    minHeight: 50,
+    paddingVertical: 14,
     marginTop: 16,
     gap: 8,
   },
@@ -130,12 +150,16 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   infoCard: {
-    padding: 16,
+    padding: 18,
     marginTop: 16,
     borderWidth: 1,
   },
   infoRow: {
     fontSize: 13,
+    lineHeight: 20,
     marginBottom: 6,
+  },
+  fileIcon: {
+    marginBottom: 12,
   },
 });

@@ -24,6 +24,8 @@ Dokumen ini mencatat **apa yang dikerjakan Figa dan Akbar** pada Modul 2 di proy
 - Mengimplementasikan navigasi antarhalaman dengan Expo Router.
 - Membuat struktur layout bertingkat menggunakan berkas `_layout.tsx`.
 - Menerapkan pengalihan tema tampilan gelap dan terang secara global.
+- Mengatur route secara eksplisit melalui `<Stack.Screen>` di root layout.
+- Menyimpan pilihan tema agar tetap berlaku setelah aplikasi dimulai ulang.
 
 ---
 

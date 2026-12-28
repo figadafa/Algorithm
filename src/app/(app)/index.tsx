@@ -26,7 +26,7 @@ function HomeScreenContent() {
   const { streak, dailyGoalCompleted, progressPercentage, startDailyGoalSession } = useLearningProgress();
 
   const handleNotificationPress = () => {
-    // Belum ada fitur notifikasi
+    router.push("/local");
   };
 
   const handleCoursePress = (id: number) => {
@@ -65,11 +65,11 @@ function HomeScreenContent() {
             <Text
               style={[globalStyles.sectionTitle, { color: colors.primary }]}
             >
-              Explore Courses
+              Jelajahi Materi
             </Text>
 
             <Text style={[globalStyles.subtitleText, { color: colors.text }]}>
-              Progress minggu ini: {progressPercentage}%
+              Progres harian: {progressPercentage}%
             </Text>
           </View>
         </View>
@@ -97,12 +97,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollViewContent: {
-    paddingVertical: 12,
+    paddingTop: 20,
     paddingHorizontal: 16,
     paddingBottom: 90,
   },
   sectionTitleContainer: {
-    marginBottom: 12,
+    marginBottom: 14,
   },
   courseGrid: {
     flexDirection: "row",

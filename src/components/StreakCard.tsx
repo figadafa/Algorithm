@@ -14,7 +14,7 @@ export default function StreakCard({ streak }: StreakCardProps) {
     <View
       style={[
         styles.streakCard,
-        { backgroundColor: colors.primary, borderRadius: BORDER_RADIUS },
+        { backgroundColor: colors.primaryAction, borderRadius: BORDER_RADIUS },
       ]}
     >
       <View style={styles.streakContent}>
@@ -30,7 +30,7 @@ export default function StreakCard({ streak }: StreakCardProps) {
               style={streak > 0 ? styles.fireIconActive : styles.fireIcon}
             />
             <Text style={[styles.streakLabel, { color: colors.cardBackground }]}>
-              DAY STREAK
+              HARI BERTURUT
             </Text>
           </View>
         </View>
@@ -38,7 +38,9 @@ export default function StreakCard({ streak }: StreakCardProps) {
           <Text
             style={[styles.streakMessageTitle, { color: colors.cardBackground }]}
           >
-            {streak > 0 ? "Keep your streak alive!" : "Your streak starts today"}
+            {streak > 0
+              ? "Pertahankan konsistensimu!"
+              : "Mulai streak hari ini"}
           </Text>
           <Text
             style={[
@@ -47,8 +49,8 @@ export default function StreakCard({ streak }: StreakCardProps) {
             ]}
           >
             {streak > 0
-              ? "Consistency is the key to success."
-              : "One session. One step forward."}
+              ? "Belajar sedikit setiap hari membawa hasil."
+              : "Satu sesi kecil adalah langkah pertama."}
           </Text>
         </View>
       </View>
@@ -58,8 +60,8 @@ export default function StreakCard({ streak }: StreakCardProps) {
 
 const styles = StyleSheet.create({
   streakCard: {
-    padding: 16,
-    marginBottom: 20,
+    padding: 20,
+    marginBottom: 24,
   },
   streakContent: {
     flexDirection: "row",
@@ -71,8 +73,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   streakNumber: {
-    fontSize: 48,
-    fontWeight: "bold",
+    fontSize: 44,
+    fontWeight: "700",
     marginRight: 8,
   },
   streakLabelContainer: {
@@ -90,8 +92,9 @@ const styles = StyleSheet.create({
     shadowRadius: 10,
   },
   streakLabel: {
-    fontSize: 12,
+    fontSize: 10,
     fontWeight: "600",
+    letterSpacing: 0.8,
     opacity: 0.7,
   },
   streakMessageContainer: {

@@ -58,6 +58,8 @@ Dokumen ini mencatat **apa yang dikerjakan Figa dan Akbar** pada Modul 5 di proy
 - **Device Modules API:** Memanfaatkan pustaka native Expo untuk mengakses kamera dan dokumen langsung dari aplikasi React Native.
 - **Interactive Feedback:** Menerapkan efek sensorik (*haptic feedback*) untuk meningkatkan kenyamanan pengalaman pengguna (*UX*).
 
+Implementasi aktif saat ini menggunakan kamera, pemilih dokumen, dan haptics (serta media library untuk menyimpan foto). Fitur lokasi sengaja tidak disertakan pada versi demo agar cakupan perangkat lebih ringkas; dua akses perangkat yang diperlukan rubrik tetap tersedia.
+
 ---
 
 ## 6. Riwayat commit Modul 5

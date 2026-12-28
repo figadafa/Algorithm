@@ -105,6 +105,7 @@ export default function LoginScreen() {
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
         >
+          <Text style={[styles.brand, { color: colors.accent }]}>ALGORITHM</Text>
           <Text style={[styles.title, { color: colors.primary }]}>
             {isRegistering ? "Daftar Akun" : "Masuk"}
           </Text>
@@ -199,7 +200,7 @@ export default function LoginScreen() {
             style={[
               styles.button,
               {
-                backgroundColor: colors.primary,
+                backgroundColor: colors.primaryAction,
                 opacity: loading ? 0.7 : 1,
               },
             ]}
@@ -247,16 +248,28 @@ const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     justifyContent: "center",
-    padding: 24,
+    paddingHorizontal: 24,
+    paddingVertical: 36,
+    width: "100%",
+    maxWidth: 520,
+    alignSelf: "center",
+  },
+  brand: {
+    fontSize: 11,
+    fontWeight: "700",
+    letterSpacing: 1.8,
+    marginBottom: 14,
   },
   title: {
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: "700",
-    marginBottom: 8,
+    letterSpacing: -0.6,
+    marginBottom: 7,
   },
   subtitle: {
     fontSize: 14,
-    marginBottom: 28,
+    lineHeight: 21,
+    marginBottom: 30,
   },
   label: {
     fontSize: 13,
@@ -265,9 +278,10 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderRadius: BORDER_RADIUS,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    borderRadius: BORDER_RADIUS + 2,
+    minHeight: 52,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
     marginBottom: 16,
     fontSize: 15,
   },
@@ -277,8 +291,9 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   button: {
-    borderRadius: BORDER_RADIUS,
-    paddingVertical: 14,
+    borderRadius: BORDER_RADIUS + 2,
+    minHeight: 52,
+    paddingVertical: 15,
     alignItems: "center",
     marginTop: 4,
   },
@@ -292,6 +307,7 @@ const styles = StyleSheet.create({
   },
   toggleText: {
     fontSize: 13,
+    fontWeight: "600",
   },
   healthLink: {
     marginTop: 24,

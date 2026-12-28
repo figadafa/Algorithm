@@ -20,10 +20,10 @@ export default function HelpScreen() {
       />
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         <Text style={[globalStyles.sectionTitle, { color: colors.primary }]}>
-          Help
+          Bantuan
         </Text>
         <Text style={[globalStyles.subtitleText, { color: colors.text }]}>
-          Welcome to the Help Center page
+          Panduan singkat menggunakan Algorithm
         </Text>
 
         <View
@@ -39,10 +39,10 @@ export default function HelpScreen() {
         >
           <MaterialIcons name="help" size={32} color={colors.primary} />
           <Text style={[styles.cardTitle, { color: colors.primary }]}>
-            Find bug or need Something?
+            Mulai belajar
           </Text>
           <Text style={[styles.cardDescription, { color: colors.text }]}>
-            Help center is under maintenanced. Stay tuned!
+            Pilih kategori di halaman Belajar, buka materi, dan catat progres harianmu dari Beranda.
           </Text>
         </View>
       </ScrollView>

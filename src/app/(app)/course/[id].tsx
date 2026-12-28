@@ -49,11 +49,17 @@ export default function CourseDetailScreen() {
           accessibilityRole="button"
           accessibilityLabel="Go back"
           onPress={handleBack}
-          style={[styles.backButton, { backgroundColor: colors.cardBackground }]}
+          style={[
+            styles.backButton,
+            {
+              backgroundColor: colors.cardBackground,
+              borderColor: colors.border,
+            },
+          ]}
         >
           <MaterialIcons name="arrow-back" size={20} color={colors.primary} />
           <Text style={[styles.backButtonText, { color: colors.primary }]}>
-            Back
+            Kembali
           </Text>
         </Pressable>
 
@@ -89,10 +95,10 @@ export default function CourseDetailScreen() {
           >
             <MaterialIcons name="error-outline" size={32} color={colors.primary} />
             <Text style={[styles.cardTitle, { color: colors.primary }]}>
-              Course not found
+              Materi tidak ditemukan
             </Text>
             <Text style={[styles.cardDescription, { color: colors.text }]}>
-              Learning path dengan id &quot;{String(id)}&quot; tidak ditemukan.
+              Jalur belajar dengan ID &quot;{String(id)}&quot; tidak ditemukan.
             </Text>
           </View>
         )}
@@ -106,7 +112,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollViewContent: {
-    paddingVertical: 12,
+    paddingTop: 16,
     paddingHorizontal: 16,
     paddingBottom: 90,
   },
@@ -116,12 +122,13 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     paddingHorizontal: 12,
     paddingVertical: 8,
-    borderRadius: BORDER_RADIUS / 2,
+    borderRadius: BORDER_RADIUS,
+    borderWidth: 1,
     marginBottom: 16,
   },
   backButtonText: {
     fontSize: 14,
-    fontWeight: "bold",
+    fontWeight: "600",
     marginLeft: 4,
   },
   welcomeCard: {

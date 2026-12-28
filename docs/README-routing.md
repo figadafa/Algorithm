@@ -13,10 +13,13 @@ src/
 │   │   └── supabase-health.tsx # "/supabase-health" → Cek koneksi & sesi Supabase
 │   └── (app)/             # Grup route terlindungi — nama grup TIDAK muncul di URL
 │       ├── index.tsx      # "/"                → Home
-│       ├── learn.tsx      # "/learn"           → Learn (welcome)
-│       ├── achievement.tsx # "/achievement"    → Achievement (welcome)
-│       ├── profile.tsx     # "/profile"        → Profile & Sign Out
-│       ├── helpdemo.tsx    # "/helpdemo"       → Help demo
+│       ├── learn.tsx      # "/learn"           → Katalog materi
+│       ├── achievement.tsx # "/achievement"    → Pencapaian
+│       ├── profile.tsx     # "/profile"        → Profil & preferensi
+│       ├── helpdemo.tsx    # "/helpdemo"       → Panduan singkat
+│       ├── camera.tsx     # "/camera"          → Kamera materi
+│       ├── document.tsx   # "/document"        → Pemilih dokumen
+│       ├── local.tsx      # "/local"           → Pengingat lokal
 │       └── course/
 │           └── [id].tsx   # "/course/:id"      → Detail course (dinamis)
 ├── components/
@@ -42,10 +45,13 @@ Folder `(auth)` dan `(app)` adalah **route group**: hanya untuk mengelompokkan f
 | `/login`          | `src/app/(auth)/login.tsx`             | Masuk / daftar akun                           | Publik |
 | `/supabase-health` | `src/app/(auth)/supabase-health.tsx`  | Cek koneksi Supabase & sesi                   | Publik |
 | `/`               | `src/app/(app)/index.tsx`              | Beranda: streak, daily goal, daftar course    | Login |
-| `/learn`          | `src/app/(app)/learn.tsx`              | Halaman welcome Learn                         | Login |
-| `/achievement`    | `src/app/(app)/achievement.tsx`        | Halaman welcome Achievement                   | Login |
-| `/profile`        | `src/app/(app)/profile.tsx`            | Profile, info akun & Sign Out                 | Login |
-| `/helpdemo`       | `src/app/(app)/helpdemo.tsx`           | Help demo                                     | Login |
+| `/learn`          | `src/app/(app)/learn.tsx`              | Kategori dan katalog materi                   | Login |
+| `/achievement`    | `src/app/(app)/achievement.tsx`        | Ringkasan pencapaian                          | Login |
+| `/profile`        | `src/app/(app)/profile.tsx`            | Profil, tema, perangkat, dan pengingat        | Login |
+| `/helpdemo`       | `src/app/(app)/helpdemo.tsx`           | Panduan singkat penggunaan                    | Login |
+| `/camera`         | `src/app/(app)/camera.tsx`             | Ambil dan simpan foto materi                  | Login |
+| `/document`       | `src/app/(app)/document.tsx`           | Pilih dokumen lokal                           | Login |
+| `/local`          | `src/app/(app)/local.tsx`              | Jadwal notifikasi lokal                       | Login |
 | `/course/[id]`    | `src/app/(app)/course/[id].tsx`        | Detail course berdasarkan `id` param          | Login |
 
 ## Root Layout (`src/app/_layout.tsx`)
@@ -53,7 +59,7 @@ Folder `(auth)` dan `(app)` adalah **route group**: hanya untuk mengelompokkan f
 Seluruh aplikasi dibungkus oleh (urutan penting):
 
 1. **`SafeAreaProvider`** — menyediakan `useSafeAreaInsets()` untuk semua screen.
-2. **`ThemeProvider`** — menyediakan `useTheme()` (`colors`, `darkMode`, `toggleTheme`) untuk semua screen.
+2. **`ThemeProvider`** — menyediakan `useTheme()` (`colors`, `darkMode`, `toggleTheme`) untuk semua screen dan memulihkan preferensi tema dari AsyncStorage.
 3. **`AuthProvider`** — memulihkan sesi Supabase via `getSession()` dan mendengarkan `onAuthStateChange()`.
 4. **`LearningProgressProvider`** — streak & daily goal, datanya diambil per `user.id`.
 5. **`RootLayoutContent`** — `useAuth()` + `useSegments()` + `useRouter()` untuk route guard.
@@ -78,11 +84,11 @@ Pemetaan label → route:
 
 ```ts
 const routeByLabel: Record<string, Href> = {
-  Home: "/",
-  Learn: "/learn",
-  Achievement: "/achievement",
-  Profile: "/profile",
-  help: "/helpdemo",
+  Beranda: "/",
+  Belajar: "/learn",
+  Progres: "/achievement",
+  Profil: "/profile",
+  Bantuan: "/helpdemo",
 };
 ```
 
@@ -109,7 +115,7 @@ const { id } = useLocalSearchParams<{ id: string }>();
 const course = learningPaths.find((path) => path.id === Number(id));
 ```
 
-Jika `id` tidak ditemukan, layar menampilkan state "Course not found". Tombol **Back** memakai `router.back()`.
+Jika `id` tidak ditemukan, layar menampilkan state materi tidak ditemukan. Tombol **Kembali** memakai `router.back()`.
 
 > `experiments.typedRoutes: true` di `app.json` membuat path route (mis. `/course/[id]`) ter-check oleh TypeScript saat types di-generate.
 

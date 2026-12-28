@@ -19,11 +19,9 @@ export default function CourseCard({ learningPath, onPress }: CourseCardProps) {
   const { colors } = useTheme();
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={[styles.courseCard, globalStyles.shadow, { backgroundColor: colors.cardBackground, borderRadius: BORDER_RADIUS, borderColor: colors.border }]}>
-      <MaterialIcons
-        name={learningPath.icon}
-        size={24}
-        color={colors.primary}
-      />
+      <View style={[styles.iconContainer, { backgroundColor: colors.surfaceMuted }]}>
+        <MaterialIcons name={learningPath.icon} size={22} color={colors.accent} />
+      </View>
       <View style={styles.courseTextContainer}>
         <Text style={[styles.courseTitle, { color: colors.primary }]}>{learningPath.title}</Text>
         <Text style={[styles.courseDescription, { color: colors.text }]}>
@@ -36,22 +34,32 @@ export default function CourseCard({ learningPath, onPress }: CourseCardProps) {
 
 const styles = StyleSheet.create({
   courseCard: {
-    width: "48%",
-    padding: 12,
+    width: "48.5%",
+    minHeight: 104,
+    padding: 14,
     marginBottom: 12,
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: "column",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
     borderWidth: 1,
   },
+  iconContainer: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 10,
+  },
   courseTextContainer: {
-    marginLeft: 8,
     flex: 1,
   },
   courseTitle: {
-    fontSize: 14,
-    fontWeight: "bold",
+    fontSize: 15,
+    fontWeight: "700",
   },
   courseDescription: {
-    fontSize: 11,
+    fontSize: 12,
+    marginTop: 3,
   },
 });

@@ -10,11 +10,11 @@ interface BottomNavProps {
 
 // Pemetaan label navigasi -> tujuan route (file-based routing)
 const routeByLabel: Record<string, Href> = {
-  Home: "/",
-  Learn: "/learn",
-  Achievement: "/achievement",
-  Profile: "/profile",
-  Help: "/helpdemo",
+  Beranda: "/",
+  Belajar: "/learn",
+  Progres: "/achievement",
+  Profil: "/profile",
+  Bantuan: "/helpdemo",
 };
 
 // Menentukan item navigasi yang aktif berdasarkan pathname saat ini.
@@ -64,7 +64,7 @@ export default function BottomNav({ bottomInset }: BottomNavProps) {
           >
             <MaterialIcons
               name={item.icon}
-              size={20}
+              size={21}
               color={active ? colors.primary : colors.secondary}
             />
             <Text
@@ -88,7 +88,8 @@ const styles = StyleSheet.create({
     justifyContent: "space-around",
     alignItems: "center",
     borderTopWidth: 1,
-    paddingVertical: 8,
+    paddingTop: 10,
+    paddingBottom: 8,
     position: "absolute",
     bottom: 0,
     left: 0,
@@ -96,10 +97,13 @@ const styles = StyleSheet.create({
   },
   navItem: {
     alignItems: "center",
-    paddingHorizontal: 10,
+    justifyContent: "center",
+    minWidth: 58,
+    paddingHorizontal: 6,
   },
   navLabel: {
-    fontSize: 9,
-    marginTop: 2,
+    fontSize: 10,
+    fontWeight: "600",
+    marginTop: 4,
   },
 });

@@ -6,17 +6,60 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
-    ActivityIndicator,
-    Alert,
-    Pressable,
-    ScrollView,
-    StatusBar,
-    StyleSheet,
-    Switch,
-    Text,
-    View,
+  ActivityIndicator,
+  Alert,
+  Pressable,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Switch,
+  Text,
+  View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+interface ProfileActionRowProps {
+  title: string;
+  description: string;
+  icon: keyof typeof MaterialIcons.glyphMap;
+  onPress: () => void;
+}
+
+function ProfileActionRow({
+  title,
+  description,
+  icon,
+  onPress,
+}: ProfileActionRowProps) {
+  const { colors } = useTheme();
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.settingRow,
+        {
+          backgroundColor: colors.cardBackground,
+          borderColor: colors.border,
+          borderRadius: BORDER_RADIUS,
+          opacity: pressed ? 0.75 : 1,
+        },
+      ]}
+    >
+      <View style={[styles.settingIcon, { backgroundColor: colors.surfaceMuted }]}>
+        <MaterialIcons name={icon} size={21} color={colors.accent} />
+      </View>
+      <View style={styles.settingTextContainer}>
+        <Text style={[styles.settingTitle, { color: colors.text }]}>{title}</Text>
+        <Text style={[styles.settingDescription, { color: colors.secondary }]}>
+          {description}
+        </Text>
+      </View>
+      <MaterialIcons name="chevron-right" size={22} color={colors.secondary} />
+    </Pressable>
+  );
+}
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
@@ -27,9 +70,8 @@ export default function ProfileScreen() {
 
   const metadata = user?.user_metadata;
   const callsign =
-    typeof metadata?.callsign === "string" ? metadata.callsign : "-";
+    typeof metadata?.callsign === "string" ? metadata.callsign : "Pelajar";
   const email = user?.email ?? "-";
-  const role = typeof metadata?.role === "string" ? metadata.role : "-";
 
   const handleSignOut = async () => {
     if (signingOut) return;
@@ -42,7 +84,6 @@ export default function ProfileScreen() {
           result.message ?? "Tidak dapat keluar. Silakan coba lagi.",
         );
       }
-      // Jika berhasil, route guard yang akan kembali ke /login.
     } catch (error) {
       Alert.alert(
         "Gagal keluar",
@@ -64,40 +105,41 @@ export default function ProfileScreen() {
     >
       <StatusBar barStyle={darkMode ? "light-content" : "dark-content"} />
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
-        <Text style={[globalStyles.sectionTitle, { color: colors.primary }]}>
-          Profile
+        <Text style={[styles.eyebrow, { color: colors.accent }]}>AKUN SAYA</Text>
+        <Text style={[globalStyles.sectionTitle, { color: colors.text }]}>
+          Profil
         </Text>
-        <Text style={[globalStyles.subtitleText, { color: colors.text }]}>
-          Welcome to the Profile page
+        <Text style={[globalStyles.subtitleText, { color: colors.secondary }]}>
+          Kelola akun dan preferensi belajarmu.
         </Text>
 
         <View
           style={[
-            styles.welcomeCard,
+            styles.accountCard,
             globalStyles.shadow,
             {
               backgroundColor: colors.cardBackground,
-              borderRadius: BORDER_RADIUS,
               borderColor: colors.border,
+              borderRadius: BORDER_RADIUS * 1.5,
             },
           ]}
         >
-          <MaterialIcons name="person" size={32} color={colors.primary} />
-          <Text style={[styles.cardTitle, { color: colors.primary }]}>
-            Your account
-          </Text>
-          <View style={styles.accountInfo}>
-            <Text style={[styles.infoRow, { color: colors.text }]}>
-              Nama Panggilan: {callsign}
-            </Text>
-            <Text style={[styles.infoRow, { color: colors.text }]}>
-              Email: {email}
-            </Text>
-            <Text style={[styles.infoRow, { color: colors.text }]}>
-              Role: {role}
-            </Text>
+          <View style={[styles.avatar, { backgroundColor: colors.surfaceMuted }]}>
+            <MaterialIcons name="person" size={30} color={colors.accent} />
           </View>
-
+          <View style={styles.accountText}>
+            <Text style={[styles.cardTitle, { color: colors.text }]}>
+              {callsign}
+            </Text>
+            <Text style={[styles.accountEmail, { color: colors.secondary }]}>
+              {email}
+            </Text>
+            <View style={[styles.roleBadge, { backgroundColor: colors.surfaceMuted }]}>
+              <Text style={[styles.roleText, { color: colors.accent }]}>
+                Akun pelajar
+              </Text>
+            </View>
+          </View>
           <Pressable
             accessibilityRole="button"
             accessibilityState={{ disabled: signingOut }}
@@ -106,174 +148,77 @@ export default function ProfileScreen() {
             style={[
               styles.signOutButton,
               {
-                backgroundColor: colors.notification,
-                opacity: signingOut ? 0.7 : 1,
+                backgroundColor: colors.surfaceMuted,
+                opacity: signingOut ? 0.6 : 1,
               },
             ]}
           >
             {signingOut ? (
-              <ActivityIndicator color={colors.tint} />
+              <ActivityIndicator color={colors.notification} size="small" />
             ) : (
-              <Text style={[styles.signOutText, { color: colors.tint }]}>
-                Sign Out
-              </Text>
+              <MaterialIcons name="logout" size={20} color={colors.notification} />
             )}
           </Pressable>
         </View>
 
-        <Text
-          style={[
-            globalStyles.sectionTitle,
-            {
-              color: colors.primary,
-              marginTop: 24,
-              marginBottom: 12,
-              fontSize: 18,
-            },
-          ]}
-        >
-          Pengaturan
+        <Text style={[styles.sectionHeading, { color: colors.text }]}>
+          Preferensi
         </Text>
-
         <View
           style={[
             styles.settingRow,
-            globalStyles.shadow,
             {
               backgroundColor: colors.cardBackground,
-              borderRadius: BORDER_RADIUS,
               borderColor: colors.border,
+              borderRadius: BORDER_RADIUS,
             },
           ]}
         >
-          <View style={styles.settingIcon}>
+          <View style={[styles.settingIcon, { backgroundColor: colors.surfaceMuted }]}>
             <MaterialIcons
               name={darkMode ? "dark-mode" : "light-mode"}
-              size={24}
-              color={colors.primary}
+              size={21}
+              color={colors.accent}
             />
           </View>
           <View style={styles.settingTextContainer}>
             <Text style={[styles.settingTitle, { color: colors.text }]}>
-              Dark Mode
+              Tema tampilan
             </Text>
-            <Text
-              style={[styles.settingDescription, { color: colors.secondary }]}
-            >
-              {darkMode ? "Tema gelap aktif" : "Tema terang aktif"}
+            <Text style={[styles.settingDescription, { color: colors.secondary }]}>
+              {darkMode ? "Mode gelap aktif" : "Mode terang aktif"}
             </Text>
           </View>
           <Switch
+            accessibilityLabel="Aktifkan tema gelap"
             value={darkMode}
             onValueChange={toggleTheme}
-            trackColor={{ false: colors.border, true: colors.primary }}
-            thumbColor={colors.cardBackground}
+            trackColor={{ false: colors.border, true: colors.accent }}
+            thumbColor={colors.tint}
           />
         </View>
 
-        <Pressable
-          accessibilityRole="button"
+        <Text style={[styles.sectionHeading, { color: colors.text }]}>
+          Fitur belajar
+        </Text>
+        <ProfileActionRow
+          icon="notifications-none"
+          title="Pengingat belajar"
+          description="Atur notifikasi lokal dan target sesi"
+          onPress={() => router.push("/local")}
+        />
+        <ProfileActionRow
+          icon="attach-file"
+          title="Materi tambahan"
+          description="Pilih dokumen dari perangkat"
           onPress={() => router.push("/document")}
-          style={[
-            styles.settingRow,
-            globalStyles.shadow,
-            {
-              backgroundColor: colors.cardBackground,
-              borderRadius: BORDER_RADIUS,
-              borderColor: colors.border,
-              marginTop: 12,
-            },
-          ]}
-        >
-          <View style={styles.settingIcon}>
-            <MaterialIcons
-              name="attach-file"
-              size={24}
-              color={colors.primary}
-            />
-          </View>
-          <View style={styles.settingTextContainer}>
-            <Text style={[styles.settingTitle, { color: colors.text }]}>
-              Materi Tambahan
-            </Text>
-            <Text
-              style={[styles.settingDescription, { color: colors.secondary }]}
-            >
-              Pilih file materi dari dosen
-            </Text>
-          </View>
-          <MaterialIcons
-            name="chevron-right"
-            size={24}
-            color={colors.secondary}
-          />
-        </Pressable>
-
-        <Pressable
-          accessibilityRole="button"
+        />
+        <ProfileActionRow
+          icon="photo-camera"
+          title="Foto materi"
+          description="Ambil dan simpan foto catatan"
           onPress={() => router.push("/camera")}
-          style={[
-            styles.settingRow,
-            globalStyles.shadow,
-            {
-              backgroundColor: colors.cardBackground,
-              borderRadius: BORDER_RADIUS,
-              borderColor: colors.border,
-              marginTop: 12,
-            },
-          ]}
-        >
-          <View style={styles.settingIcon}>
-            <MaterialIcons
-              name="photo-camera"
-              size={24}
-              color={colors.primary}
-            />
-          </View>
-          <View style={styles.settingTextContainer}>
-            <Text style={[styles.settingTitle, { color: colors.text }]}>
-              Foto Materi
-            </Text>
-            <Text
-              style={[styles.settingDescription, { color: colors.secondary }]}
-            >
-              Ambil foto materi dari dosen
-            </Text>
-          </View>
-          <MaterialIcons
-            name="chevron-  right"
-            size={24}
-            color={colors.secondary}
-          />
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.push("/location")}
-          style={[
-            styles.settingRow,
-            globalStyles.shadow,
-            {
-              backgroundColor: colors.cardBackground,
-              borderRadius: BORDER_RADIUS,
-              borderColor: colors.border,
-              marginTop: 12,
-            },
-          ]}
-        >
-          <View style={styles.settingIcon}>
-            <MaterialIcons name="location" size={24} color={colors.primary} />
-          </View>
-          <View style={styles.settingTextContainer}>
-            <Text style={[styles.settingTitle, { color: colors.text }]}>
-              location
-            </Text>
-            <Text
-              style={[styles.settingDescription, { color: colors.secondary }]}
-            >
-              Ambil Lokasi
-            </Text>
-          </View>
-        </Pressable>
+        />
       </ScrollView>
     </View>
   );
@@ -284,62 +229,93 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollViewContent: {
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    paddingBottom: 90,
+    paddingTop: 22,
+    paddingHorizontal: 18,
+    paddingBottom: 110,
   },
-  welcomeCard: {
-    padding: 16,
-    marginTop: 16,
+  eyebrow: {
+    fontSize: 10,
+    fontWeight: "700",
+    letterSpacing: 1.4,
+    marginBottom: 5,
+  },
+  accountCard: {
+    alignItems: "center",
     borderWidth: 1,
-    alignItems: "flex-start",
+    flexDirection: "row",
+    marginTop: 22,
+    padding: 16,
+  },
+  avatar: {
+    alignItems: "center",
+    borderRadius: 16,
+    height: 54,
+    justifyContent: "center",
+    width: 54,
+  },
+  accountText: {
+    flex: 1,
+    marginHorizontal: 12,
   },
   cardTitle: {
     fontSize: 16,
-    fontWeight: "bold",
-    marginTop: 12,
-    marginBottom: 4,
+    fontWeight: "700",
   },
-  cardDescription: {
-    fontSize: 13,
+  accountEmail: {
+    fontSize: 12,
+    marginTop: 3,
   },
-  accountInfo: {
-    alignSelf: "stretch",
+  roleBadge: {
+    alignSelf: "flex-start",
+    borderRadius: 20,
     marginTop: 8,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
   },
-  infoRow: {
-    fontSize: 13,
-    marginBottom: 4,
+  roleText: {
+    fontSize: 10,
+    fontWeight: "700",
   },
   signOutButton: {
-    alignSelf: "stretch",
     alignItems: "center",
-    borderRadius: BORDER_RADIUS,
-    paddingVertical: 10,
-    marginTop: 16,
+    borderRadius: 12,
+    height: 40,
+    justifyContent: "center",
+    width: 40,
   },
-  signOutText: {
-    fontSize: 14,
-    fontWeight: "600",
+  sectionHeading: {
+    fontSize: 16,
+    fontWeight: "700",
+    marginBottom: 10,
+    marginTop: 26,
   },
   settingRow: {
-    flexDirection: "row",
     alignItems: "center",
-    padding: 14,
     borderWidth: 1,
+    flexDirection: "row",
+    marginBottom: 10,
+    minHeight: 72,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
   },
   settingIcon: {
+    alignItems: "center",
+    borderRadius: 12,
+    height: 40,
+    justifyContent: "center",
     marginRight: 12,
+    width: 40,
   },
   settingTextContainer: {
     flex: 1,
   },
   settingTitle: {
-    fontSize: 15,
-    fontWeight: "600",
+    fontSize: 14,
+    fontWeight: "700",
   },
   settingDescription: {
     fontSize: 12,
-    marginTop: 2,
+    lineHeight: 17,
+    marginTop: 3,
   },
 });

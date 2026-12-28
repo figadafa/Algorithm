@@ -38,7 +38,11 @@ Aplikasi ini membantu pengguna memahami berbagai konsep algoritma pemrograman se
 
 5. **Dukungan Tema**
 
-   Mendukung mode tampilan Gelap dan Terang (*Dark Mode / Light Mode*).
+   Mendukung mode tampilan Gelap dan Terang (*Dark Mode / Light Mode*) serta menyimpan preferensi tema di perangkat.
+
+6. **Pengingat Belajar**
+
+   Menjadwalkan notifikasi lokal untuk pengingat harian dan sesi belajar tanpa layanan push remote.
 
 ---
 
@@ -196,15 +200,18 @@ git merge main
 
 ## 📚 Dokumentasi Modul Pembelajaran
 
-Proyek ini dibagi menjadi lima modul pembelajaran yang mencakup berbagai aspek pengembangan aplikasi mobile.
+Proyek ini dibagi menjadi enam modul pembelajaran yang mencakup berbagai aspek pengembangan aplikasi mobile.
 
 | Modul | Topik | Dokumentasi |
 | :--- | :--- | :--- |
-| Modul 1 | Sintaks Dasar, JSX/TSX, & Komponen UI | `MODUL-1.md` |
-| Modul 2 | Routing Expo Router & Manajemen Tema | `MODUL-2.md` |
-| Modul 3 | Pemrograman Asynchronous & REST API Call | `MODUL-3.md` |
-| Modul 4 | Database Relasional & Autentikasi (RLS) | `MODUL-4.md` |
-| Modul 5 | Fitur Native Perangkat (Camera & Haptics) | `MODUL-5.md` |
+| Modul 1 | Sintaks Dasar, TypeScript, & UI | [`documentasi_modul_1.md`](docs/documentasi_modul_1.md) |
+| Modul 2 | State, Hooks, Routing, & Tema | [`documentasi_modul_2.md`](docs/documentasi_modul_2.md) |
+| Modul 3 | Asynchronous Programming & API | [`documentasi_modul_3.md`](docs/documentasi_modul_3.md) |
+| Modul 4 | Storage, Supabase, & Autentikasi | [`documentasi_modul_4.md`](docs/documentasi_modul_4.md) |
+| Modul 5 | Akses Perangkat | [`documentasi_modul_5.md`](docs/documentasi_modul_5.md) |
+| Modul 6 | Notifikasi Lokal | [`documentasi_modul_6.md`](docs/documentasi_modul_6.md) |
+
+Dokumen alur logika aplikasi tersedia di [`docs/algorithm-code-flow.pdf`](docs/algorithm-code-flow.pdf) (7 halaman).
 
 Dokumentasi REST API backend dapat ditemukan pada:
 
@@ -255,6 +262,8 @@ Proyek ini menggunakan Supabase sebagai layanan backend dan database.
 Seluruh tabel dilindungi menggunakan **Row Level Security (RLS)**.
 
 Kebijakan ini memastikan bahwa setiap pengguna hanya dapat mengakses dan mengelola data miliknya sendiri sesuai dengan aturan akses yang diterapkan.
+
+Versi proyek ini memakai satu role, yaitu **pelajar**; tidak ada panel atau hak akses Admin. Pembatasan data dilakukan per pengguna melalui RLS.
 
 ---
 

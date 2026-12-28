@@ -38,10 +38,10 @@ export default function LearnScreen() {
       />
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         <Text style={[globalStyles.sectionTitle, { color: colors.primary }]}>
-          Learn
+          Belajar
         </Text>
         <Text style={[globalStyles.subtitleText, { color: colors.text }]}>
-          Pilih kategori untuk melihat materi pembelajaran
+          Pilih kategori untuk menjelajahi materi pembelajaran
         </Text>
 
         <View style={styles.categoryTabs}>
@@ -57,7 +57,7 @@ export default function LearnScreen() {
                   styles.categoryTab,
                   {
                     backgroundColor: selected
-                      ? colors.primary
+                      ? colors.primaryAction
                       : colors.cardBackground,
                     borderColor: colors.border,
                   },
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollViewContent: {
-    paddingVertical: 12,
+    paddingTop: 20,
     paddingHorizontal: 16,
     paddingBottom: 90,
   },
@@ -114,12 +114,12 @@ const styles = StyleSheet.create({
   },
   categoryTab: {
     alignItems: "center",
-    borderRadius: BORDER_RADIUS / 2,
+    borderRadius: BORDER_RADIUS,
     borderWidth: 1,
     flexDirection: "row",
     gap: 6,
     paddingHorizontal: 12,
-    paddingVertical: 9,
+    paddingVertical: 10,
   },
   categoryTabText: {
     fontSize: 13,
